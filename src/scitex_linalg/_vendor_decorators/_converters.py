@@ -57,6 +57,31 @@ def _conversion_warning(old: _Any, new) -> None:
     _cached_warning(message)
 
 
+@functools.lru_cache(maxsize=1)
+def _cuda_is_usable() -> bool:
+    """Whether CUDA can actually run kernels, not merely whether a GPU is visible.
+
+    ``torch.cuda.is_available()`` is True whenever a driver and a device are
+    present, even when the installed Torch build ships no kernels for that
+    device's architecture. Every kernel launch then fails with
+    ``cudaErrorNoKernelImageForDevice``. Launch one tiny kernel once and fall
+    back to CPU (with a warning) when it fails.
+    """
+    torch = _require_torch()
+    if not torch.cuda.is_available():
+        return False
+    try:
+        (torch.zeros(1, device="cuda") + 1).cpu()
+    except RuntimeError as error:  # torch.AcceleratorError subclasses RuntimeError
+        warnings.warn(
+            f"CUDA is visible but cannot run kernels ({str(error).splitlines()[0]}); "
+            "using CPU.",
+            UserWarning,
+        )
+        return False
+    return True
+
+
 def _try_device(tensor, device: str):
     """Try to move tensor to specified device with graceful fallback."""
     torch = _require_torch()
@@ -121,7 +146,7 @@ def to_torch(
     torch = _require_torch()
 
     if device is None:
-        device = kwargs.get("device", "cuda" if torch.cuda.is_available() else "cpu")
+        device = kwargs.get("device", "cuda" if _cuda_is_usable() else "cpu")
 
     def _to_torch(data: _Any) -> _Any:
         """Internal conversion function for various data types."""
