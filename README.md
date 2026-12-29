@@ -29,12 +29,31 @@
 ## Quick Start
 
 ```python
+import numpy as np
+from scitex_linalg import cdist
+
+points = np.array([[0, 0], [3, 4]])
+origin = np.array([[0, 0]])
+print(cdist(points, origin))
+```
+
+It prints:
+
+```text
+[[0.]
+ [5.]]
+```
+
+### More functions
+
+```python
 import scitex_linalg as sxl
 
+# u, v: arrays of points; v1, v2, v_base: vectors.
 sxl.cdist(u, v)                # pairwise distances
 sxl.cosine(v1, v2)             # cosine similarity (NaN-safe)
 sxl.nannorm(v, axis=-1)        # norm; propagates NaN
-sxl.rebase_a_vec(v, v_base)    # project v onto v_base basis
+sxl.rebase_a_vec(v1, v_base)    # project v onto v_base basis
 ```
 
 ## Demo
