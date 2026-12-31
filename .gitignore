@@ -8,6 +8,7 @@ dist/
 .pytest_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
 .tox/
 .mypy_cache/
@@ -24,3 +25,7 @@ docs/sphinx/api/
 !.scitex/dev/
 .scitex/dev/*
 !.scitex/dev/config.yaml
+
+# Sphinx build caches are never part of the packaged HTML.
+**/_sphinx_html/.buildinfo
+**/_sphinx_html/.doctrees/

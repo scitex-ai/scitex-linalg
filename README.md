@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://scitex.ai">
-    <img src="docs/scitex-logo-blue-cropped.png" alt="SciTeX" width="400">
+    <img src="docs/scitex-icon-navy-inverted.png" alt="SciTeX" width="80">
   </a>
 </p>
 
@@ -19,8 +19,8 @@
   <a href="https://scitex-linalg.readthedocs.io/en/latest/"><img src="https://img.shields.io/readthedocs/scitex-linalg?label=docs" alt="docs"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/ywatanabe1989/scitex-linalg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/ywatanabe1989/scitex-linalg/ci.yml?branch=develop&label=tests" alt="tests"></a>
-  <a href="https://codecov.io/gh/ywatanabe1989/scitex-linalg"><img src="https://img.shields.io/codecov/c/github/ywatanabe1989/scitex-linalg/develop?label=cov" alt="cov"></a>
+  <a href="https://github.com/scitex-ai/scitex-linalg/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/scitex-ai/scitex-linalg/ci.yml?branch=develop&label=tests" alt="tests"></a>
+  <a href="https://codecov.io/gh/scitex-ai/scitex-linalg"><img src="https://img.shields.io/codecov/c/github/scitex-ai/scitex-linalg/develop?label=cov" alt="cov"></a>
 </p>
 <!-- scitex-badges:end -->
 
@@ -29,12 +29,31 @@
 ## Quick Start
 
 ```python
+import numpy as np
+from scitex_linalg import cdist
+
+points = np.array([[0, 0], [3, 4]])
+origin = np.array([[0, 0]])
+print(cdist(points, origin))
+```
+
+It prints:
+
+```text
+[[0.]
+ [5.]]
+```
+
+### More functions
+
+```python
 import scitex_linalg as sxl
 
+# u, v: arrays of points; v1, v2, v_base: vectors.
 sxl.cdist(u, v)                # pairwise distances
 sxl.cosine(v1, v2)             # cosine similarity (NaN-safe)
 sxl.nannorm(v, axis=-1)        # norm; propagates NaN
-sxl.rebase_a_vec(v, v_base)    # project v onto v_base basis
+sxl.rebase_a_vec(v1, v_base)    # project v onto v_base basis
 ```
 
 ## Demo
@@ -134,7 +153,7 @@ is split out, those will be replaced with a direct dependency.
 the umbrella with `pip install scitex[linalg]` to use as
 `scitex.linalg` (Python).
 
->Four Freedoms for Research
+>Four Freedoms for Scientific Research
 >
 >0. The freedom to **run** your research anywhere — your machine, your terms.
 >1. The freedom to **study** how every step works — from raw data to final manuscript.
