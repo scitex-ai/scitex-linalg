@@ -1,18 +1,20 @@
 """Sphinx configuration for scitex-linalg."""
 
-import os
 import sys
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as installed_version
+from pathlib import Path
 
-sys.path.insert(0, os.path.abspath("../../src"))
+root = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(root / "src"))
 
 project = "scitex-linalg"
-copyright = "2026, Yusuke Watanabe"
-author = "Yusuke Watanabe"
-
+copyright = "2026, SciTeX"
+author = "SciTeX"
 try:
-    from scitex_linalg import __version__ as release
-except ImportError:
-    release = "0.1.0"
+    release = installed_version(project)
+except PackageNotFoundError:
+    release = "0.0.0+local"
 
 extensions = [
     "sphinx.ext.autodoc",

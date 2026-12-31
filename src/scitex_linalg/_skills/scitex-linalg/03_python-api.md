@@ -41,10 +41,9 @@ import scitex_linalg as sla
   and each Torch numerical helper raises an actionable `ImportError` on use.
 - `geometric_median` takes `xx` and `dim`; it has no `backend` argument.
   NumPy, list and pandas inputs pass through tensor conversion and retain
-  their container type. The converter selects CUDA when Torch reports it
-  available, so that path requires hardware supported by the installed Torch
-  build. Tensor inputs retain their dtype and device. Release controls exercise
-  the CPU path; GPU execution has not been validated for this release.
+  their container type. Automatic conversion uses CUDA when a kernel probe
+  succeeds and falls back to CPU otherwise. Tensor inputs retain their dtype
+  and device.
 - `euclidean_distance` accepts NumPy, list, pandas and CPU tensor inputs.
   Array results retain the input container type; vector-to-vector scalar
   results are NumPy scalars.

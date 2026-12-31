@@ -5,6 +5,11 @@ All notable changes to `scitex-linalg` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.1.7] - 2027-01-01
+
+- Use CPU for automatic Torch conversions when a visible CUDA device cannot run kernels.
+- Include the HTML reference documentation in the package.
+
 ## [0.1.6] - 2026-10-02
 
 - Verify real optional CPU tensor statistics and pandas/NumPy/list/tensor conversion workflows; document NaN propagation and the actual geometric-median signature.

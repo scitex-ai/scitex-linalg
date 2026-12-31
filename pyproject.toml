@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scitex-linalg"
-version = "0.1.6"
+version = "0.1.7"
 description = "Small linear-algebra helpers (distance, geometric median, cosine, nannorm) — standalone module from the SciTeX ecosystem"
 readme = "README.md"
 license = "AGPL-3.0-only"
 requires-python = ">=3.9"
-authors = [{name = "Yusuke Watanabe", email = "ywatanabe@scitex.ai"}]
+authors = [{name = "SciTeX"}]
 keywords = ["scitex", "linear-algebra", "distance", "geometric-median", "numpy", "torch"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -57,15 +57,15 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ywatanabe1989/scitex-linalg"
-Repository = "https://github.com/ywatanabe1989/scitex-linalg"
+Homepage = "https://github.com/scitex-ai/scitex-linalg"
+Repository = "https://github.com/scitex-ai/scitex-linalg"
 Documentation = "https://scitex-linalg.readthedocs.io"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-scitex_linalg = ["_skills/**/*.md"]
+scitex_linalg = ["_skills/**/*.md", "_sphinx_html/**/*", "_sphinx_html/.nojekyll"]
 
 [project.entry-points."scitex_dev.skills"]
 scitex-linalg = "scitex_linalg"

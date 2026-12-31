@@ -1,7 +1,5 @@
-#!./env/bin/python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-09-26 19:41:01 (ywatanabe)"
-# /home/ywatanabe/proj/scitex/src/scitex/linalg/_geometric_median.py
 
 
 """
