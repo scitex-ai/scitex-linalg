@@ -38,7 +38,7 @@ python -c "from scitex_linalg import euclidean_distance, cdist; print('ok')"
 ## Editable install (development)
 
 ```bash
-git clone https://github.com/ywatanabe1989/scitex-linalg
+git clone https://github.com/scitex-ai/scitex-linalg
 cd scitex-linalg
 pip install -e '.[dev]'
 ```

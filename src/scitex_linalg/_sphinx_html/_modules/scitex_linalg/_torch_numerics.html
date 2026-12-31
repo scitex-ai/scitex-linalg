@@ -5,32 +5,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>scitex_linalg._torch_numerics &mdash; scitex-linalg 0.1.5 documentation</title>
+  <title>scitex_linalg._torch_numerics &mdash; scitex-linalg 0.1.7 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
 
-  
+
       <script src="../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../_static/documentation_options.js?v=59fadc99"></script>
+      <script src="../../_static/documentation_options.js?v=ca7ad2ea"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
+    <link rel="search" title="Search" href="../../search.html" />
 </head>
 
-<body class="wy-body-for-nav"> 
+<body class="wy-body-for-nav">
   <div class="wy-grid-for-nav">
     <nav data-toggle="wy-nav-shift" class="wy-nav-side">
       <div class="wy-side-scroll">
         <div class="wy-side-nav-search" >
 
-          
-          
+
+
           <a href="../../index.html" class="icon icon-home">
             scitex-linalg
           </a>
@@ -70,11 +71,11 @@
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
-             
+
   <h1>Source code for scitex_linalg._torch_numerics</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
-<span class="sd">&quot;&quot;&quot;Torch tensor numerical helpers.</span>
+<span class="sd">"""Torch tensor numerical helpers.</span>
 
 <span class="sd">A small collection of PyTorch tensor utilities migrated from the SciTeX</span>
 <span class="sd">umbrella (``scitex.torch``):</span>
@@ -87,7 +88,7 @@
 <span class="sd">``torch`` is an optional dependency (``pip install scitex-linalg[torch]``).</span>
 <span class="sd">The module imports without torch installed; each function raises a clear</span>
 <span class="sd">:class:`ImportError` on first use when torch is unavailable.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
@@ -100,8 +101,8 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_require_torch</span><span class="p">():</span>
     <span class="k">if</span> <span class="n">_torch</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-            <span class="s2">&quot;torch is required for scitex_linalg torch numerics; &quot;</span>
-            <span class="s2">&quot;install it with `pip install scitex-linalg[torch]`.&quot;</span>
+            <span class="s2">"torch is required for scitex_linalg torch numerics; "</span>
+            <span class="s2">"install it with `pip install scitex-linalg[torch]`."</span>
         <span class="p">)</span>
     <span class="k">return</span> <span class="n">_torch</span>
 
@@ -109,7 +110,7 @@
 <div class="viewcode-block" id="apply_to">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.apply_to">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">apply_to</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">dim</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Apply ``fn`` to each slice of ``x`` along ``dim`` via reshape.</span>
+<span class="w">    </span><span class="sd">"""Apply ``fn`` to each slice of ``x`` along ``dim`` via reshape.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -129,7 +130,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    &gt;&gt;&gt; x = torch.randn(2, 3, 4)</span>
 <span class="sd">    &gt;&gt;&gt; apply_to(sum, x, 1).shape  # (2, 1, 4)</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">torch</span> <span class="o">=</span> <span class="n">_require_torch</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
         <span class="n">dims</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">dim</span><span class="p">()))</span>
@@ -158,7 +159,7 @@
 <div class="viewcode-block" id="nanmax">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanmax">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanmax</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring maximum reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring maximum reduction over ``tensor``."""</span>
     <span class="n">torch</span> <span class="o">=</span> <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">min_value</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">min</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -172,7 +173,7 @@
 <div class="viewcode-block" id="nanmin">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanmin">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanmin</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring minimum reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring minimum reduction over ``tensor``."""</span>
     <span class="n">torch</span> <span class="o">=</span> <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">max_value</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">max</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -186,7 +187,7 @@
 <div class="viewcode-block" id="nanvar">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanvar">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanvar</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring variance reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring variance reduction over ``tensor``."""</span>
     <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">tensor_mean</span> <span class="o">=</span> <span class="n">tensor</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">output</span> <span class="o">=</span> <span class="p">(</span><span class="n">tensor</span> <span class="o">-</span> <span class="n">tensor_mean</span><span class="p">)</span><span class="o">.</span><span class="n">square</span><span class="p">()</span><span class="o">.</span><span class="n">nanmean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="n">keepdim</span><span class="p">)</span>
@@ -197,7 +198,7 @@
 <div class="viewcode-block" id="nanstd">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanstd">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanstd</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring standard deviation over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring standard deviation over ``tensor``."""</span>
     <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">output</span> <span class="o">=</span> <span class="n">nanvar</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="n">dim</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="n">keepdim</span><span class="p">)</span>
     <span class="n">output</span> <span class="o">=</span> <span class="n">output</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span>
@@ -208,7 +209,7 @@
 <div class="viewcode-block" id="nanprod">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanprod">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanprod</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring product reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring product reduction over ``tensor``."""</span>
     <span class="n">_require_torch</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">output</span> <span class="o">=</span> <span class="n">tensor</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">prod</span><span class="p">()</span>
@@ -221,7 +222,7 @@
 <div class="viewcode-block" id="nancumprod">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nancumprod">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nancumprod</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring cumulative product over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring cumulative product over ``tensor``."""</span>
     <span class="n">_require_torch</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">dim</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Default to first dimension for cumulative operations</span>
@@ -233,7 +234,7 @@
 <div class="viewcode-block" id="nancumsum">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nancumsum">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nancumsum</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring cumulative sum over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring cumulative sum over ``tensor``."""</span>
     <span class="n">_require_torch</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">dim</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Default to first dimension for cumulative operations</span>
@@ -245,7 +246,7 @@
 <div class="viewcode-block" id="nanargmin">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanargmin">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanargmin</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring argmin reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring argmin reduction over ``tensor``."""</span>
     <span class="n">torch</span> <span class="o">=</span> <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">max_value</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">max</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -259,7 +260,7 @@
 <div class="viewcode-block" id="nanargmax">
 <a class="viewcode-back" href="../../api.html#scitex_linalg.nanargmax">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">nanargmax</span><span class="p">(</span><span class="n">tensor</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;NaN-ignoring argmax reduction over ``tensor``.&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""NaN-ignoring argmax reduction over ``tensor``."""</span>
     <span class="n">torch</span> <span class="o">=</span> <span class="n">_require_torch</span><span class="p">()</span>
     <span class="n">min_value</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">finfo</span><span class="p">(</span><span class="n">tensor</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span><span class="o">.</span><span class="n">min</span>
     <span class="k">if</span> <span class="n">dim</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -271,16 +272,16 @@
 
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s2">&quot;apply_to&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanmax&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanmin&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanvar&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanstd&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanprod&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nancumsum&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nancumprod&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanargmax&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nanargmin&quot;</span><span class="p">,</span>
+    <span class="s2">"apply_to"</span><span class="p">,</span>
+    <span class="s2">"nanmax"</span><span class="p">,</span>
+    <span class="s2">"nanmin"</span><span class="p">,</span>
+    <span class="s2">"nanvar"</span><span class="p">,</span>
+    <span class="s2">"nanstd"</span><span class="p">,</span>
+    <span class="s2">"nanprod"</span><span class="p">,</span>
+    <span class="s2">"nancumsum"</span><span class="p">,</span>
+    <span class="s2">"nancumprod"</span><span class="p">,</span>
+    <span class="s2">"nanargmax"</span><span class="p">,</span>
+    <span class="s2">"nanargmin"</span><span class="p">,</span>
 <span class="p">]</span>
 </pre></div>
 
@@ -291,13 +292,13 @@
   <hr/>
 
   <div role="contentinfo">
-    <p>&#169; Copyright 2026, Yusuke Watanabe.</p>
+    <p>&#169; Copyright 2026, SciTeX.</p>
   </div>
 
   Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
     <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
     provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+
 
 </footer>
         </div>
@@ -308,7 +309,7 @@
       jQuery(function () {
           SphinxRtdTheme.Navigation.enable(true);
       });
-  </script> 
+  </script>
 
 </body>
 </html>

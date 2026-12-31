@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# Time-stamp: "2024-11-04 02:58:04 (ywatanabe)"
-# File: ./scitex_repo/src/scitex/linalg/_distance.py
 
 import numpy as np
 import scipy.spatial.distance as _distance

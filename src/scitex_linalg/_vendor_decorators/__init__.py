@@ -1,8 +1,7 @@
 """Vendored copies of scitex.decorators (numpy_fn / torch_fn / wrap).
 
-Kept here so scitex-linalg has zero scitex.* runtime deps. When scitex-decorators
-is extracted as a peer package, this directory should be replaced with a direct
-dependency on it.
+Adapted from SciTeX Python under AGPL-3.0-only. See the repository LICENSE.
+https://github.com/scitex-ai/scitex-python
 """
 
 from ._numpy_fn import numpy_fn
